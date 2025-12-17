@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>내 메모</title>
+</head>
+<body>
+<h1>내 메모 목록</h1>
+
+<p>
+    <a th:href="@{/memo/new}">새 메모 작성</a> |
+    <a th:href="@{/}">홈으로</a>
+</p>
+
+<!-- 메모가 없을 때 -->
+<p th:if="${#lists.isEmpty(memos)}">작성한 메모가 없습니다.</p>
+
+<!-- 메모가 있을 때 -->
+<table th:unless="${#lists.isEmpty(memos)}" border="1">
+    <thead>
+    <tr>
+        <th>번호</th>
+        <th>제목</th>
+        <th>작성일</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="memo : ${memos}">
+        <td th:text="${memo.id}"></td>
+        <td>
+            <a th:href="@{/memo/{id}(id=${memo.id})}" th:text="${memo.title}"></a>
+        </td>
+        <td th:text="${#temporals.format(memo.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

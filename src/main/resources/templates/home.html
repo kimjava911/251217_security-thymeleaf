@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Demo</title>
+</head>
+<body>
+<h1>Spring Security 실습</h1>
+
+<!-- 비로그인 상태 -->
+<div sec:authorize="isAnonymous()">
+    <p>로그인이 필요합니다.</p>
+    <a th:href="@{/auth/login}">로그인</a> |
+    <a th:href="@{/auth/signup}">회원가입</a>
+</div>
+
+<!-- 로그인 상태 -->
+<div sec:authorize="isAuthenticated()">
+    <p>
+        환영합니다,
+        <span sec:authentication="name"></span>님!
+    </p>
+
+    <p>권한: <span sec:authentication="authorities"></span></p>
+
+    <a th:href="@{/memo}">내 메모</a> |
+
+    <!-- 관리자만 표시 -->
+    <span sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin}">관리자 페이지</a> |
+        </span>
+
+    <!-- 로그아웃 폼 -->
+    <form th:action="@{/auth/logout}" method="post" style="display:inline;">
+        <button type="submit">로그아웃</button>
+    </form>
+</div>
+</body>
+</html>

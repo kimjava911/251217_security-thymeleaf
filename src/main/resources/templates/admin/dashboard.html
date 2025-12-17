@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>관리자 페이지</title>
+</head>
+<body>
+<h1>관리자 대시보드</h1>
+
+<p><a th:href="@{/}">홈으로</a></p>
+
+<h2>사용자 관리</h2>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>아이디</th>
+        <th>권한</th>
+        <th>상태</th>
+        <th>가입일</th>
+        <th>관리</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.role}"></td>
+        <td>
+            <span th:if="${user.enabled}" style="color: green;">활성</span>
+            <span th:unless="${user.enabled}" style="color: red;">비활성</span>
+        </td>
+        <td th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd')}"></td>
+        <td>
+            <form th:action="@{/admin/users/{id}/toggle(id=${user.id})}"
+                  method="post" style="display:inline;">
+                <input type="hidden" name="enabled" th:value="${user.enabled}"/>
+                <button type="submit" th:text="${user.enabled ? '비활성화' : '활성화'}"></button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

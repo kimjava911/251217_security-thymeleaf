@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+
+  application:
+    name: 251217_security-jsp02
+
+  profiles:
+    active: dev
+
+#  mvc:
+#    view:
+#      prefix: /WEB-INF/views/
+#      suffix: .jsp

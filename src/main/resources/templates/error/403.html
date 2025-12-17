@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>접근 거부</title>
+</head>
+<body>
+<h1>403 - 접근이 거부되었습니다</h1>
+
+<p style="color: red;" th:text="${errorMessage}"></p>
+
+<div sec:authorize="isAuthenticated()">
+    <p>
+        현재 로그인: <span sec:authentication="name"></span><br/>
+        보유 권한: <span sec:authentication="authorities"></span>
+    </p>
+</div>
+
+<p>
+    <a th:href="@{/}">홈으로 돌아가기</a> |
+    <a href="javascript:history.back();">이전 페이지로</a>
+</p>
+</body>
+</html>
